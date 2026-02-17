@@ -44,6 +44,16 @@ public class YoutubeApiAuthException extends RuntimeException {
 
     /**
      * Constructs a new YoutubeApiAuthException with the specified detail
+     * message.
+     *
+     * @param message the detail message.
+     */
+    public YoutubeApiAuthException(String message) {
+        super(message);
+    }
+
+    /**
+     * Constructs a new YoutubeApiAuthException with the specified detail
      * message and cause.
      *
      * @param message the detail message.

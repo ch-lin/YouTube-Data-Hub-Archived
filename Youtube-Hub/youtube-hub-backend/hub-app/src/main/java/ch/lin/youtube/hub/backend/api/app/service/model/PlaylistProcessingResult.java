@@ -21,27 +21,20 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  *===========================================================================*/
-package ch.lin.youtube.hub.backend.api.app.service;
+package ch.lin.youtube.hub.backend.api.app.service.model;
 
-import java.util.List;
-
-import ch.lin.youtube.hub.backend.api.domain.model.Item;
-import ch.lin.youtube.hub.backend.api.domain.model.Playlist;
+import lombok.Data;
 
 /**
- * Service for managing checkpoints during YouTube data processing.
+ * Encapsulates the counts of different types of items processed from a
+ * playlist.
  */
-public interface YoutubeCheckpointService {
+@Data
+public class PlaylistProcessingResult {
 
-    /**
-     * Saves the progress of the current page processing.
-     * <p>
-     * This method persists any newly created items and updates the playlist's
-     * {@code lastPageToken} in a new transaction.
-     *
-     * @param playlist The playlist being processed.
-     * @param newItems The list of new items found on the current page.
-     * @param nextPageToken The token for the next page of results.
-     */
-    void savePageProgress(Playlist playlist, List<Item> newItems, String nextPageToken);
+    private int newItemsCount = 0;
+    private int standardVideoCount = 0;
+    private int upcomingVideoCount = 0;
+    private int liveVideoCount = 0;
+    private int updatedItemsCount = 0;
 }
